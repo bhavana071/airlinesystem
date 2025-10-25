@@ -1,0 +1,703 @@
+:root {
+  --primary-color: #007bff;
+  --primary-dark: #0056b3;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --white: #ffffff;
+  --gray-100: #f8f9fa;
+  --gray-200: #e9ecef;
+  --gray-300: #dee2e6;
+  --gray-400: #ced4da;
+  --gray-500: #adb5bd;
+  --gray-600: #6c757d;
+  --gray-700: #495057;
+  --gray-800: #343a40;
+  --gray-900: #212529;
+  
+  --border-radius: 8px;
+  --box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  color: var(--gray-800);
+  background-color: var(--gray-100);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  outline: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+
+
+
+
+
+
+
+
+
+
+/* Glassmorphism Base Styles */
+.home-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+/* Hero Section with Glassmorphism */
+.hero-glass {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-glass-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+}
+
+/* 3D Floating Elements */
+.floating-airplane-3d {
+  position: absolute;
+  font-size: 4rem;
+  animation: float3d 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transform: perspective(500px) rotateX(20deg);
+  top: 20%;
+  left: 10%;
+}
+
+.floating-cloud-3d {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.7;
+  transform-style: preserve-3d;
+}
+
+.cloud-1 {
+  animation: floatCloud3d 8s ease-in-out infinite;
+  top: 30%;
+  right: 15%;
+  transform: perspective(400px) rotateY(15deg);
+}
+
+.cloud-2 {
+  animation: floatCloud3d 10s ease-in-out infinite;
+  top: 60%;
+  left: 20%;
+  transform: perspective(400px) rotateY(-10deg);
+}
+
+.cloud-3 {
+  animation: floatCloud3d 12s ease-in-out infinite;
+  top: 40%;
+  right: 25%;
+  transform: perspective(400px) rotateY(5deg);
+}
+
+.floating-star-3d {
+  position: absolute;
+  font-size: 2rem;
+  animation: twinkle3d 4s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.star-1 {
+  top: 25%;
+  right: 30%;
+  transform: perspective(300px) rotateZ(45deg);
+}
+
+.star-2 {
+  top: 70%;
+  left: 15%;
+  transform: perspective(300px) rotateZ(-30deg);
+}
+
+@keyframes float3d {
+  0%, 100% { transform: perspective(500px) rotateX(20deg) translateY(0px) translateZ(0px); }
+  50% { transform: perspective(500px) rotateX(20deg) translateY(-20px) translateZ(10px); }
+}
+
+@keyframes floatCloud3d {
+  0%, 100% { transform: perspective(400px) translateY(0px) translateZ(0px); }
+  50% { transform: perspective(400px) translateY(-15px) translateZ(5px); }
+}
+
+@keyframes twinkle3d {
+  0%, 100% { opacity: 0.3; transform: perspective(300px) scale(1) rotateZ(0deg); }
+  50% { opacity: 1; transform: perspective(300px) scale(1.2) rotateZ(180deg); }
+}
+
+/* Glassmorphism Content */
+.hero-glass-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem;
+}
+
+.hero-text-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.37),
+    inset 0 4px 16px 0 rgba(255, 255, 255, 0.1);
+  transform: perspective(1000px) rotateX(5deg);
+  transition: transform 0.3s ease;
+}
+
+.hero-text-glass:hover {
+  transform: perspective(1000px) rotateX(0deg);
+}
+
+.hero-title-glass {
+  font-size: 4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #e0e0e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-part-1,
+.title-part-2,
+.title-part-3 {
+  display: block;
+  transform: perspective(500px) translateZ(0px);
+  transition: transform 0.3s ease;
+}
+
+.hero-title-glass:hover .title-part-1 {
+  transform: perspective(500px) translateZ(20px);
+}
+
+.hero-title-glass:hover .title-part-2 {
+  transform: perspective(500px) translateZ(30px);
+}
+
+.hero-title-glass:hover .title-part-3 {
+  transform: perspective(500px) translateZ(40px);
+}
+
+.hero-subtitle-glass {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 300;
+}
+
+/* Glassmorphism Stats */
+.hero-stats-glass {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin: 3rem 0;
+}
+
+.stat-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  min-width: 120px;
+  transform-style: preserve-3d;
+  transform: perspective(400px) rotateY(-5deg);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.stat-glass:hover {
+  transform: perspective(400px) rotateY(0deg) translateZ(10px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stat-number-glass {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label-glass {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.5rem;
+}
+
+.stat-icon-glass {
+  font-size: 1.5rem;
+  opacity: 0.8;
+}
+
+/* Glassmorphism Buttons */
+.hero-buttons-glass {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-glass {
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform-style: preserve-3d;
+  transform: perspective(500px) translateZ(0px);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary-glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.btn-primary-glass:hover {
+  transform: perspective(500px) translateZ(10px);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 10px 30px rgba(255, 255, 255, 0.2),
+    inset 0 2px 8px rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary-glass {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.btn-secondary-glass:hover {
+  transform: perspective(500px) translateZ(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Glassmorphism Marquee */
+.marquee-container-glass {
+  position: absolute;
+  bottom: 100px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track-glass {
+  width: 100%;
+}
+
+.marquee-content-glass {
+  display: flex;
+  animation: marqueeScroll 30s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-item-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  padding: 0.8rem 1.5rem;
+  margin: 0 0.5rem;
+  color: white;
+  font-weight: 500;
+  transform-style: preserve-3d;
+  transform: perspective(400px) rotateY(5deg);
+  transition: transform 0.3s ease;
+}
+
+.marquee-item-glass:hover {
+  transform: perspective(400px) rotateY(0deg) translateZ(5px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Glassmorphism Scroll Indicator */
+.scroll-indicator-glass {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scroll-arrow-glass {
+  width: 2px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.5);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Glassmorphism Sections */
+.section-glass {
+  padding: 5rem 0;
+}
+
+.container-glass {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.text-center-glass {
+  text-align: center;
+}
+
+.mb-4-glass {
+  margin-bottom: 2rem;
+}
+
+/* Search Section */
+.search-section-glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Popular Destinations */
+.popular-destinations-glass h2,
+.features-glass h2,
+.special-deals-glass h2,
+.cta-section-glass h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff, #e0e0e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.popular-destinations-glass p,
+.features-glass p,
+.special-deals-glass p,
+.cta-section-glass p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.2rem;
+}
+
+.destinations-grid-glass {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.destination-card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transform-style: preserve-3d;
+  transform: perspective(600px) rotateY(-5deg);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.destination-card-glass:hover {
+  transform: perspective(600px) rotateY(0deg) translateZ(20px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.destination-flag-glass {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.destination-info-glass h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.destination-info-glass p {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1rem;
+}
+
+.destination-price-glass {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.destination-btn-glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.destination-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Features Section */
+.feature-grid-glass {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.feature-card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transform-style: preserve-3d;
+  transform: perspective(600px) rotateX(5deg);
+  transition: all 0.3s ease;
+}
+
+.feature-card-glass:hover {
+  transform: perspective(600px) rotateX(0deg) translateZ(20px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.feature-icon-glass {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.feature-card-glass h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card-glass p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+/* Special Deals */
+.deals-grid-glass {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.deal-card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(600px) rotateY(5deg);
+  transition: all 0.3s ease;
+}
+
+.deal-card-glass:hover {
+  transform: perspective(600px) rotateY(0deg) translateZ(20px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.deal-badge-glass {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transform: perspective(200px) rotate(5deg);
+}
+
+.deal-card-glass h4 {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.deal-price-glass {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.deal-dates-glass {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.5rem;
+}
+
+.deal-btn-glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.deal-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* CTA Section */
+.cta-section-glass {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)) !important;
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-light-glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-light-glass:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-title-glass {
+    font-size: 2.5rem;
+  }
+  
+  .hero-stats-glass {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .hero-buttons-glass {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn-glass {
+    width: 100%;
+    max-width: 250px;
+    justify-content: center;
+  }
+  
+  .destinations-grid-glass,
+  .feature-grid-glass,
+  .deals-grid-glass {
+    grid-template-columns: 1fr;
+  }
+}
